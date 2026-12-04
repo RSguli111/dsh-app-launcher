@@ -1,0 +1,52 @@
+{
+  "name": "dsh-app-launcher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "远程启动 Windows 应用：在微信、飞书、Telegram 里说一句「打开微信」即可。Launch Windows apps from an IM chat through DeepSeek Harness.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "app-launcher",
+    "windows",
+    "wechat",
+    "im",
+    "remote-control"
+  ],
+  "license": "MIT",
+  "author": "RSguli111",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RSguli111/dsh-app-launcher.git"
+  },
+  "homepage": "https://github.com/RSguli111/dsh-app-launcher#readme",
+  "bugs": {
+    "url": "https://github.com/RSguli111/dsh-app-launcher/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test",
+    "check": "node --check index.js && node --check lib/catalog.mjs && node --check lib/launcher.mjs && node --check lib/powershell.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

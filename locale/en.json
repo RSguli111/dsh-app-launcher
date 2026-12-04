@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "App launcher",
+    "description": "Start apps on this PC straight from a chat: Start menu desktop and Store programs, installed Steam games, and exe files you register in the config. Say “open OBS” and it starts — no remote-desktop session first. Command shells, registry tools, scripts and uninstallers stay blocked until you allow them in the plugin config."
+  },
+  "tool": {
+    "list": "App list",
+    "launch": "Launch app",
+    "close": "Close app"
+  }
+}
