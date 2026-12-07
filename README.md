@@ -1,5 +1,7 @@
 # dsh-app-launcher
 
+[![test](https://github.com/RSguli111/dsh-app-launcher/actions/workflows/test.yml/badge.svg)](https://github.com/RSguli111/dsh-app-launcher/actions/workflows/test.yml)
+
 > 在微信 / 飞书 / Telegram 里说一句「打开微信」，DSH 就把这台 Windows 电脑上的应用拉起来。
 >
 > 不用先连向日葵、ToDesk 再看桌面点图标——消息本身就是启动指令。
