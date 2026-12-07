@@ -223,22 +223,34 @@ test('manualEntry 不把单段英文名当成商店应用 AUMID', () => {
 
 test('policyVerdict 拦住命令行、终端、.msc 控制台、脚本和卸载程序', () => {
   const find = (name, target) => buildIndex([{ name, target }])[0]
-  assert.equal(policyVerdict(find('命令提示符', 'C:\\Windows\\System32\\cmd.exe'), {}).code, 'shell-host')
-  assert.equal(policyVerdict(find('终端', 'Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), {}).code, 'shell-host')
+  const verdict = (name, target, options = {}) => policyVerdict(find(name, target), options)?.code ?? null
+  const ghost = path.join(os.tmpdir(), 'app-launcher-ghost', 'ghost.exe')
+
+  // 命令行 / 系统工具：靠目标或 AUMID 识别，不依赖本机装了什么
+  assert.equal(verdict('命令提示符', 'C:\\Windows\\System32\\cmd.exe'), 'shell-host')
+  assert.equal(verdict('终端', 'Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), 'shell-host')
   assert.equal(
-    policyVerdict(find('Windows PowerShell ISE', '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\PowerShell_ISE.exe'), {}).code,
+    verdict('Windows PowerShell ISE', '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\PowerShell_ISE.exe'),
     'shell-host',
   )
-  assert.equal(
-    policyVerdict(find('服务', '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\services.msc'), {}).code,
-    'shell-host',
-  )
-  assert.equal(policyVerdict(find('卸载微信', 'D:\\weixin\\Uninstall.exe'), {}).code, 'uninstaller')
-  assert.equal(policyVerdict(find('run', 'D:\\tools\\run.bat'), {}).code, 'script')
-  assert.equal(policyVerdict(find('微信', 'D:\\weixin\\Weixin.exe'), {}), null)
-  // 开关真的能放开
-  assert.equal(policyVerdict(find('命令提示符', 'C:\\Windows\\System32\\cmd.exe'), { allowShellHosts: true }), null)
-  assert.equal(policyVerdict(find('卸载微信', 'D:\\weixin\\Uninstall.exe'), { allowUninstallers: true }), null)
+  assert.equal(verdict('服务', '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\services.msc'), 'shell-host')
+
+  // 卸载 / 修复程序（用 lnk，避免命中「文件不存在」分支）
+  const uninstallerLnk = 'C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\卸载微信.lnk'
+  assert.equal(verdict('卸载微信', uninstallerLnk), 'uninstaller')
+
+  // 脚本
+  assert.equal(verdict('run', 'D:\\tools\\run.bat'), 'script')
+
+  // 正常商店应用放行
+  assert.equal(verdict('计算器', 'Microsoft.WindowsCalculator_8wekyb3d8bbwe!App'), null)
+
+  // 目标 exe 不存在时单独有个 code，方便 app_list 隐藏失效条目
+  assert.equal(verdict('ghost', ghost), 'missing')
+
+  // 开关确实能放开
+  assert.equal(verdict('终端', 'Microsoft.WindowsTerminal_8wekyb3d8bbwe!App', { allowShellHosts: true }), null)
+  assert.equal(verdict('卸载微信', uninstallerLnk, { allowUninstallers: true }), null)
 })
 
 test('同一目标用别名再登记一次时，别名也参与匹配', () => {
