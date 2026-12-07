@@ -41,7 +41,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test",
+    "test": "node --test",
     "check": "node --check index.js && node --check lib/catalog.mjs && node --check lib/launcher.mjs && node --check lib/powershell.mjs"
   },
   "dsh": {
