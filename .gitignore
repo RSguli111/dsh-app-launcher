@@ -6,3 +6,7 @@ coverage/
 .idea/
 .vscode/
 *.tgz
+
+# 凭据/令牌永远不要进仓库
+token*.txt
+*.token
